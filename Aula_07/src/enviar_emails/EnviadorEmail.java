@@ -1,0 +1,33 @@
+package enviar_emails;
+
+public class EnviadorEmail extends Thread {
+	private String destinatario;
+	
+	public EnviadorEmail (String destinatario) {
+		this.destinatario = destinatario;
+	}
+	
+	@Override
+	public void run() {
+		System.out.println("Enviando e-mail para: " + destinatario);
+		try {
+			//Simula tempo de envio
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			System.out.println("Erro ao enviar para: " + destinatario);
+		}
+		System.out.println("E-mail enviado para: " + destinatario);
+	}
+	
+	public static void main (String[] args) {
+		String[] usuarios = {"raphael.jesus@estacio.br", "luiz@gmail.com"};
+		
+		for (String email : usuarios) {
+			EnviadorEmail thread = new EnviadorEmail(email);
+			thread.start(); // Inicia a thread para envio paralelo
+		}
+		
+		System.out.println("Todos os envios foram iniciados ...");
+	}
+
+}
